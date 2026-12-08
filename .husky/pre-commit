@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Format resources
+# https://stackoverflow.com/a/6879568
+# https://stackoverflow.com/a/1587952
+./node_modules/.bin/prettier --ignore-unknown --write $(git diff --name-only --diff-filter=ACMR HEAD -- '*.blade.php')
+./node_modules/.bin/prettier resources/**/*.js  resources/**/*.css --write
+
+# Format php classes
+./vendor/bin/pint && git add -A
+
+# Do static analysis
+./vendor/bin/phpstan analyse --memory-limit=2G

@@ -1,0 +1,126 @@
+Account Transfers(Done)
+Expense Payment Double Payment(done)
+Account Charges(Payment Reference as drop down from payments table)(Done)
+Invoice Print(Done)
+Add Payment for Invoice Balance not fetching correctly
+Refunds not fetching the right amount(Done)
+Edit Cheque => Payment reference_number to be detailed(Done)
+
+Adding a supplier during creation of requisition_id(Done)
+Purchase Order Items sub total error on purchase order items(Done)
+
+Expense Payments need to display data(done) 
+
+Income statement for whole organization
+Consolidated Report for Donor Account Projects
+Edit Expense Payment(Requires declaration to be omitted)(done)
+
+Dollar Rate for Payments
+System will be reporting in cash but will have exchange rate to dollar
+OteeLabs in Cash
+Donor in Dollar
+Adding Expense Should have auto population for everything(donor)(done)
+Edit Grant(done)
+
+Balance Sheet(Debit and Credit)
+Edit Requisition(Once Aproved no editing)(Done)
+Once Expense Payment has been made it should not be editable(Done)
+
+Balances to be added per project
+Donor Accounts
+Search on Invoice Payment
+Withheld amount should be on invoice sub total(Done)
+Withholding tax on view invoice instead of outstanding(Done)
+
+Filters on trial balance, start and end
+
+Filters on PNL, Donor, Project
+
+Balance Sheet(Calculations not adding up)
+
+Donor budget lines(Classes)
+
+Rate instead of account transfer(Done)
+
+Account transfer to input the amount value(Done)
+
+Difference Income and expense goes to balance sheet
+
+Chart of Accounts to have all the transactions on the specific chart of account(Done)
+
+Finance Assist
+
+Payroll Payment to have details for what has been paid
+Bank Reconciliation
+
+Running Statement on Chart of Accounts(Done)
+Attatchment on projects
+Bread for the world donor on requisition, imprets(Project for a donor)
+
+Date, Reference Number,Supplier,Items,Name and price,payment method(Filter by supplier and item,payment method)
+
+General Ledger has totals
+
+MEETING HELD ON 27TH NOVEMBER 2024 BETWEEN OteeLabs FINANCE TEAM AND BLUESTRON AT OteeLabs OFFICE
+Present:
+	Joseph Kamau-OteeLabs
+	Agatha Yatich-OteeLabs
+	Churchil-Bluestron Consultant
+	Tom-Bluestron Accountant
+Areas discussed.
+Requisitions.
+	At the point of requisition user are expected to select the supplier. This drop down was to be removed since at this stage supplier might be unknown.
+	The system allow selection of donor supporting the requisition and this is recommended to attach cost to donors.
+
+LPO stage.
+	The summation formulae under LPO sum totals is not mapped correctly.
+	The list of items should be inserted under drop down and the system will allow user to add additional items in case the item selected does not exist. The system will not accept a similar item if added more than once.
+	The workflow will be enabled to auto populate the details rather than inputting again, ie from requisition to LPO.After LPO has been approved the workflow will continuous without accepting changes.
+
+Expensing Stage.
+	System developer was to confirm the relevancy of the title section under expense conversion.
+	To confirm the capacity of archiving the supporting document.
+
+Payment Stage.
+	Under payment stage, system should allow selection of donors who is supporting the payment. This help when generating income statement since reports will be generated per donor.
+	System will be having a section to insert exchange rate, which fluctuate from time to time. This will enable system to generate multi-currency reports.
+	Cheque numbers should be generated automatically serially.
+	Under payment Mode, payment mode should include ‘others’ which will be selected in drop down.
+	To mark or highlight paid vouchers to avoid double payment.
+
+Chart of Account.
+	Not all Chart of account are migrated from legacy system to new system.226 out 0f 365 are once transfer.
+	In addition, the system will enable search when picking an item from chart of account.
+
+Commas in Figures
+	The system should be configured to automatically pick commas while inputting figures for ease of use.
+WHT deduction.
+	The system should be configured to allow deduction of 5% WHT payable to KRA.The 5% amount should be combined with the amount payable (95%) to add up to total posted expenses. Find a way to credit the amount of WHT from the bank. Currently the withheld amount remain as un cleared balance in the invoice.
+
+Double clicking to view.
+	System should allow viewing of chart of account balance movement after double clicking.
+
+Bank Transfers.
+	System will remove a percentage of transfer when making a bank transfer rather the system should accept transferring of a certain amount.
+	The system will effect transfer only if the transfer is saved. Currently system effect transfer upon entry without necessarily saving the entry.
+
+System Alert and delegation.
+	Alert notification should be sent to approvers in the approving work flow.
+	Delegation should be enabled in the system.
+
+Reporting.
+	The system should be able to report all donor financial report under different reports i.e. report by donor, report by class(OteeLabs budget Code),Report by customer(Donor budget code)
+	All reports should allow date filter, donor filter and expenses line budget filter.
+	Trial Balance, Income statement and balance sheet should be balancing at all times. System should decline any posting, which is not self-balancing.
+	Currently the system does not support bank reconciliation.
+	Under general ledgers, moving balance/running balance is not shown. The balance should be captured after every transaction and can be download for a specified period.
+	System does not support any report on fixed assets.
+	Payment vouchers and other document generated by the system should be detailed ie payable to, Bank, account name, account number date etc.
+	In addition, it should capture section of Prepared by, Checked by and approved by.
+	System to serialize journal entries and include approval levels ie entered by and approved by.
+
+Note: We need to agree on how data will be migrated from the legacy system to the new system. Report generated can only be tested with data in the system.
+
+Prepared by:
+Joseph Kamau.
+Finance Manager-OteeLabs

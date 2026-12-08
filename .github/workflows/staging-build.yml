@@ -1,0 +1,62 @@
+name: Staging Build
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+
+      # https://github.com/orgs/community/discussions/26686#discussioncomment-3396593
+      - name: Get tag name
+        run: |
+          echo "Tag name from github.ref_name: ${{  github.ref_name }}"
+
+      - name: Install packages
+        run: |
+          composer install
+          npm install
+
+      - name: Run static analysis
+        run: ./vendor/bin/phpstan analyse --memory-limit=2G
+
+      - name: Run unit tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test --parallel
+
+      - name: SSH to DO and Deploy
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USERNAME }}
+          password: ${{ secrets.DO_PASSWORD }}
+          port: ${{ secrets.PORT }}
+          script: |
+            whoami
+            cd /var/www/oteelabs_staging
+            git reset HEAD --hard
+            git checkout staging
+            git pull
+            composer update
+            composer dump-autoload
+            composer run flushdb
+            php artisan migrate --force
+            php artisan optimize:clear
+            npm i
+            npm run build
+            rm -rf node_modules
+            supervisorctl restart horizon_staging
+            git reset HEAD --hard

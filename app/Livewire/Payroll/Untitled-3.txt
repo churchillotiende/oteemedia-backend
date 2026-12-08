@@ -1,0 +1,13 @@
+<?
+ public function isMonthDisabled($year, $monthName, $status)
+    {
+        // Check if the payroll status is closed for the selected month
+        $existingPayrollData = PayrollData::where('year', $year)
+         ->where('month', $monthName)
+            ->where('status', $status)
+            ->first();
+        // $disabled = $this->isMonthDisabled($currentYear, $monthName, $this->status) || ($currentYear == date('Y') && $monthIndex < $currentMonth) ? 'disabled' : '' ; @endphp <option value="{{ $monthName }}" {{ $disabled }}>
+
+        // Return true if the status is closed or if no data exists for that month
+        return $existingPayrollData && $existingPayrollData->status === 'Closed';
+    }

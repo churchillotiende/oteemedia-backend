@@ -1,0 +1,18 @@
+<?
+// Get the highest existing employee ID from the database
+$lastId = Employee::max('emp_id');
+
+// Extract the numeric part of the ID
+$lastNumber = intval(substr($lastId, 3));
+
+// If no existing ID found, set it to the startFrom - 1
+$lastNumber = $lastNumber ?? ($startFrom - 1);
+
+// Increment the last ID
+$newNumber = $lastNumber + 1;
+
+// Format the new number with leading zeros
+$formattedNumber = str_pad($newNumber, $auto->digit, '0', STR_PAD_LEFT);
+
+// Combine prefix and formatted value
+$newId = $auto->prefix . $formattedNumber;
