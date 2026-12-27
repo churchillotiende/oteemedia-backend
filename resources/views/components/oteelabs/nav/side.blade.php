@@ -276,6 +276,17 @@
         </x-nav.side.menu>
     @endcan
 @endcanany
+
+@if(auth()->check() && auth()->user()->hasAnyRole(['admin', 'lms-admin', 'LMS Administrator', 'Administrator', 'instructor', 'super-admin']))
+    <x-nav.side.header title="Learning Management" />
+    <x-nav.side.menu title="LMS" icon="la-graduation-cap">
+        <x-nav.side.link title="Courses" href="{{ route('lms.courses') }}" />
+        <x-nav.side.link title="Categories" href="{{ route('lms.categories') }}" />
+        <x-nav.side.link title="Instructors" href="{{ route('lms.instructors') }}" />
+        <x-nav.side.link title="Subscription Plans" href="{{ route('lms.subscription-plans') }}" />
+    </x-nav.side.menu>
+@endif
+
 @canany(['knowledgebase_categories.view', 'appraisals.view', 'appraisal_employee.view', 'appraisal_supervisor.view', 'appraisal_templates.view', 'do-employee-actions'])
     <x-nav.side.header title="Knowledgebase" />
     <x-nav.side.menu title="Knowledgebase" icon="la-question">
@@ -384,8 +395,7 @@
 @can('roles.view')
     <x-nav.side.link title="Roles & Permissions" href="{{ route('settings.roles') }}" icon="la-key" />
 @endcan
-@canany(['leave_approvers.view', 'approval_workflows.view', 'banks.view', 'income_taxes.view', 'nssf_settings.view', 'nhif_settings.view', 'departments.view', 'designations.view',
-    'genders.view', 'marital_statuses.view', 'type_of_employeements.view', 'position_levels.view', 'id_auto_generations.view', 'advances.view'])
+@canany(['leave_approvers.view', 'approval_workflows.view', 'banks.view', 'income_taxes.view', 'nssf_settings.view', 'nhif_settings.view', 'departments.view', 'designations.view', 'genders.view', 'marital_statuses.view', 'type_of_employeements.view', 'position_levels.view', 'id_auto_generations.view', 'advances.view'])
     <x-nav.side.menu title="System Settings" icon="la-gear">
 
         <x-nav.side.link title="Currency Conversion Rates" href="{{ route('currency-conversion-rates.list') }}" />

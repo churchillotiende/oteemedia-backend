@@ -23,6 +23,15 @@ class RolesAndPermissionsSeeder extends Seeder
         $this->createCRUDPermissions('proposal_templates');
         $this->createCRUDPermissions('knowledgebase_categories');
         $this->createCRUDPermissions('knowledgebase_publications');
+        $this->createCRUDPermissions('lms_courses');
+        $this->createCRUDPermissions('lms_categories');
+        $this->createCRUDPermissions('lms_instructors');
+        $this->createCRUDPermissions('lms_modules');
+        $this->createCRUDPermissions('lms_lessons');
+        $this->createCRUDPermissions('lms_subscription_plans');
+        $this->createCRUDPermissions('lms_subscriptions');
+        $this->createCRUDPermissions('lms_enrollments');
+        $this->createCRUDPermissions('lms_payments');
         $this->createCRUDPermissions('policies');
         $this->createCRUDPermissions('payrolls');
         $this->createCRUDPermissions('payslips');
@@ -131,10 +140,22 @@ class RolesAndPermissionsSeeder extends Seeder
         // =========================================================
         $superAdmin = $this->createRole('super-admin');
         Permission::all()->each(fn (Permission $permission) => $permission->assignRole($superAdmin));
+        $administrator = $this->createRole('Administrator');
+        Permission::whereIn('name', [
+            'lms_courses.create', 'lms_courses.view', 'lms_courses.update', 'lms_courses.delete',
+            'lms_categories.create', 'lms_categories.view', 'lms_categories.update', 'lms_categories.delete',
+            'lms_instructors.create', 'lms_instructors.view', 'lms_instructors.update', 'lms_instructors.delete',
+            'lms_modules.create', 'lms_modules.view', 'lms_modules.update', 'lms_modules.delete',
+            'lms_lessons.create', 'lms_lessons.view', 'lms_lessons.update', 'lms_lessons.delete',
+            'lms_subscription_plans.create', 'lms_subscription_plans.view', 'lms_subscription_plans.update', 'lms_subscription_plans.delete',
+            'lms_subscriptions.view', 'lms_subscriptions.update',
+            'lms_enrollments.view', 'lms_enrollments.update',
+            'lms_payments.view', 'lms_payments.update',
+        ])->each(fn (Permission $permission) => $administrator->givePermissionTo($permission));
         // \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 
         $this->createRole('Human Resources');
-        $this->createRole('Administrator');
+            $this->createRole('LMS Administrator')->givePermissionTo(Permission::where('name', 'like', 'lms%')->get());
         $this->createRole('User/Employee');
 
         \DB::table('roles')->update([
